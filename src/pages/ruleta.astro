@@ -1,0 +1,13 @@
+---
+import Layout from '../layouts/Layout.astro';
+import DateWheel from '../components/DateWheel.astro';
+import { config } from '../data/config';
+---
+
+<Layout title={`Ruleta de citas · ${config.pageTitle}`}>
+	<DateWheel />
+</Layout>
+
+<script>
+	import '../scripts/wheel';
+</script>

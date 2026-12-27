@@ -2,9 +2,10 @@
 import { config } from '../data/config';
 ---
 
-<audio id="bg-music" src={config.music.src} data-volume={config.music.volume} loop preload="auto"></audio>
+<audio transition:persist="music" id="bg-music" src={config.music.src} data-volume={config.music.volume} loop preload="auto"></audio>
 
 <button
+	transition:persist="music-toggle"
 	id="music-toggle"
 	type="button"
 	aria-label="Pausar música"

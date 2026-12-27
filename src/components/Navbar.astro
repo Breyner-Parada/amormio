@@ -1,0 +1,26 @@
+---
+import { config } from '../data/config';
+
+const clean = (path: string) => path.replace(/\/+$/, '') || '/';
+const here = clean(Astro.url.pathname);
+---
+
+<header class="pointer-events-none fixed inset-x-0 top-4 z-40 flex justify-center px-4">
+	<nav aria-label="Principal" class="glass pointer-events-auto max-w-full overflow-x-auto rounded-full p-1.5">
+		<ul class="flex gap-1">
+			{
+				config.nav.map(({ href, label }) => (
+					<li>
+						<a
+							href={href}
+							aria-current={clean(href) === here ? 'page' : undefined}
+							class="block rounded-full px-5 py-2.5 text-sm font-medium whitespace-nowrap text-rose-deep transition-colors hover:bg-white/70 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-rose-deep aria-[current=page]:bg-rose-deep aria-[current=page]:text-white"
+						>
+							{label}
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</nav>
+</header>

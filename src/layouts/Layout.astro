@@ -1,14 +1,20 @@
 ---
+import { ClientRouter } from 'astro:transitions';
+import AmbientBackground from '../components/AmbientBackground.astro';
+import MusicPlayer from '../components/MusicPlayer.astro';
+import Navbar from '../components/Navbar.astro';
 import '../styles/global.css';
 
 interface Props {
 	title: string;
+	/** Empieza sin scroll, hasta que se abra el sobre */
+	locked?: boolean;
 }
-const { title } = Astro.props;
+const { title, locked = false } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="es" class="locked">
+<html lang="es" class:list={[{ locked }]}>
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -21,8 +27,24 @@ const { title } = Astro.props;
 			rel="stylesheet"
 		/>
 		<title>{title}</title>
+		<ClientRouter />
 	</head>
 	<body class="antialiased overflow-x-hidden">
-		<slot />
+		{/* Todo lo de #page cambia al navegar; el reproductor queda fuera para que la música siga */}
+		<div id="page">
+			<AmbientBackground />
+			<Navbar />
+			{/* overflow-x-clip: las tarjetas que entran de lado no deben ensanchar la página en celular */}
+			<main id="content" class="relative z-10 overflow-x-clip">
+				<slot />
+			</main>
+			<slot name="overlay" />
+		</div>
+		<MusicPlayer />
 	</body>
 </html>
+
+<script>
+	import { cursorHearts } from '../scripts/effects';
+	cursorHearts();
+</script>
