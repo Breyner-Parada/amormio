@@ -6,6 +6,12 @@ export const config = {
 	from: 'Tu Principe Azul 💙',
 	pageTitle: 'Para Ti Mi Princesa',
 
+	// Barra de navegación: una línea por cada página de src/pages
+	nav: [
+		{ href: '/', label: 'Nuestra historia' },
+		{ href: '/ruleta', label: 'Ruleta de citas' },
+	],
+
 	// Fecha en que empezó su historia (año-mes-día)
 	startDate: '2023-06-12T20:00:00',
 
