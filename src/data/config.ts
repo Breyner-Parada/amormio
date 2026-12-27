@@ -61,6 +61,22 @@ export const config = {
 		'Porque eres tú, simplemente tú.',
 	],
 
+	// Ruleta de citas. `label` va dentro de la ruleta: que sea corto (máx. 14 letras).
+	// `title` y `text` aparecen en el vale. Puedes agregar o quitar planes.
+	wheel: {
+		subtitle: 'Gírala y deja que el destino elija nuestro próximo plan juntos.',
+		plans: [
+			{ emoji: '🍕', label: 'Pizza', title: 'Noche de pizza', text: 'Como en nuestra primera cita, pero esta vez sin tantos nervios.' },
+			{ emoji: '🎬', label: 'Películas', title: 'Película y cobijas', text: 'Tú eliges la película y yo llevo las palomitas y los abrazos.' },
+			{ emoji: '🧺', label: 'Picnic', title: 'Picnic al aire libre', text: 'Una manta, cosas ricas y toda la tarde para nosotros.' },
+			{ emoji: '🍳', label: 'Cocinar', title: 'Cocinamos juntos', text: 'Una receta nueva entre los dos. Si sale mal, pedimos a domicilio.' },
+			{ emoji: '🌅', label: 'Atardecer', title: 'Ver el atardecer', text: 'Buscamos un lugar bonito, aunque mi vista favorita seas tú.' },
+			{ emoji: '🍦', label: 'Helado', title: 'Helado y paseo', text: 'Caminamos de la mano, sin prisa y con tu sabor favorito.' },
+			{ emoji: '💃', label: 'Bailar', title: 'Noche de baile', text: 'En la calle o en la sala de la casa, pero bailamos.' },
+			{ emoji: '👑', label: 'Tú eliges', title: 'Tú eliges, princesa', text: 'El plan que quieras. Yo digo que sí a todo.' },
+		],
+	},
+
 	// Carta que se "escribe sola" al llegar a ella. La firma sale de `from`.
 	letter: {
 		greeting: 'Mi amor precioso,',

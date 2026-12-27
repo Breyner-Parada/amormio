@@ -1,0 +1,90 @@
+---
+import Heart from './Heart.astro';
+import { config } from '../data/config';
+
+const { subtitle, plans } = config.wheel;
+const slice = 360 / plans.length;
+const colors = ['#e5486f', '#ffd0dc', '#b3204a', '#f6a5b9'];
+const textColors = ['#ffffff', '#4a1429', '#ffffff', '#4a1429'];
+
+// Punto del borde de la ruleta; 0° está arriba y avanza como el reloj
+const point = (deg: number) => {
+	const rad = ((deg - 90) * Math.PI) / 180;
+	return `${(Math.cos(rad) * 98).toFixed(3)} ${(Math.sin(rad) * 98).toFixed(3)}`;
+};
+---
+
+<section id="ruleta" class="mx-auto max-w-4xl px-6 py-28 text-center">
+	<h2 data-reveal class="font-display text-4xl font-bold md:text-5xl">
+		La ruleta de <span class="text-gradient font-script text-6xl md:text-7xl">nuestras citas</span>
+	</h2>
+	<p data-reveal class="mx-auto mt-4 max-w-lg font-light text-wine/70">{subtitle}</p>
+
+	<div data-reveal class="relative mx-auto mt-14 aspect-square w-full max-w-[420px]">
+		<div class="absolute -top-5 left-1/2 z-10 -translate-x-1/2 drop-shadow-md" aria-hidden="true">
+			<svg viewBox="0 0 30 36" class="h-11 w-9"><path d="M15 36L2 8a4 4 0 0 1 4-6h18a4 4 0 0 1 4 6z" fill="#e8c39a" stroke="#fff" stroke-width="2"></path></svg>
+		</div>
+
+		<div id="wheel" class="h-full w-full rounded-full bg-white p-2 shadow-2xl shadow-rose-deep/30 will-change-transform">
+			<svg viewBox="-100 -100 200 200" class="h-full w-full" aria-hidden="true">
+				{
+					plans.map((plan, i) => (
+						<g data-plan data-emoji={plan.emoji} data-title={plan.title} data-text={plan.text}>
+							<path
+								d={`M0 0L${point(i * slice)}A98 98 0 0 1 ${point((i + 1) * slice)}Z`}
+								fill={colors[i % colors.length]}
+								stroke="#fff"
+								stroke-width="1.5"
+							/>
+							<g transform={`rotate(${(i + 0.5) * slice - 90})`}>
+								<text x="84" text-anchor="middle" dominant-baseline="central" font-size="13">{plan.emoji}</text>
+								<text
+									x="73"
+									text-anchor="end"
+									dominant-baseline="central"
+									font-size="7.5"
+									font-weight="600"
+									fill={textColors[i % textColors.length]}
+								>
+									{plan.label}
+								</text>
+							</g>
+						</g>
+					))
+				}
+			</svg>
+		</div>
+
+		<button
+			id="wheel-spin"
+			type="button"
+			aria-label="Girar la ruleta"
+			class="absolute top-1/2 left-1/2 z-10 grid h-20 w-20 -translate-x-1/2 -translate-y-1/2 cursor-pointer place-items-center rounded-full border-4 border-white bg-gradient-to-br from-rose-love to-rose-deep text-white shadow-xl transition-transform hover:scale-105 focus-visible:outline-4 focus-visible:outline-gold active:scale-95 disabled:cursor-wait"
+		>
+			<span class="flex flex-col items-center text-sm font-semibold">
+				<Heart class="h-5 w-5" />
+				Girar
+			</span>
+		</button>
+	</div>
+
+	<div aria-live="polite">
+		<div id="wheel-ticket" class="letter-paper relative mx-auto mt-12 hidden max-w-md rounded-2xl px-8 py-10">
+			<p class="text-xs tracking-widest text-rose-deep/70 uppercase">Vale por</p>
+			<p id="ticket-title" class="font-script mt-2 text-4xl text-rose-deep"></p>
+			<p id="ticket-text" class="mt-3 leading-relaxed font-light text-wine/80"></p>
+			<button
+				id="ticket-save"
+				type="button"
+				class="relative mt-6 cursor-pointer rounded-full bg-rose-deep px-6 py-3 text-sm font-semibold text-white transition hover:bg-rose-love focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-deep disabled:cursor-default disabled:opacity-60"
+			>
+				Guardar vale
+			</button>
+		</div>
+	</div>
+
+	<div id="saved-tickets" class="mx-auto mt-10 hidden max-w-md">
+		<h3 class="font-script text-3xl text-rose-deep">Tus vales guardados</h3>
+		<ul id="saved-list" class="mt-4 space-y-3 text-left"></ul>
+	</div>
+</section>
